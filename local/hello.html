@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inside my laptop</title>
+</head>
+<body>
+  <h1>You are now inside my laptop</h1>
+  <p>Current time on this device: <time id="clock"></time></p>
+  <script>
+    const clock = document.querySelector("#clock");
+    const formatter = new Intl.DateTimeFormat(undefined, {
+      hour: "numeric",
+      minute: "2-digit",
+      second: "2-digit",
+      timeZoneName: "short",
+    });
+
+    function updateClock() {
+      const now = new Date();
+      clock.dateTime = now.toISOString();
+      clock.textContent = formatter.format(now);
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>

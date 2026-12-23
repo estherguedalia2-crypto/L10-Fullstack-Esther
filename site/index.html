@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="worker-endpoint" content="https://l09-restaurant-esther-20261223.esther-portfolio.workers.dev/">
+  <meta name="theme-color" content="#f7f2e8">
+  <title>הסוכן שלי</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ivory: #f7f2e8;
+      --paper: #fffaf1;
+      --ink: #30281f;
+      --muted: #66594b;
+      --olive: #3b482d;
+      --olive-dark: #2b3522;
+      --line: #ded2bf;
+      --serif: "Noto Serif Hebrew", "Times New Roman", serif;
+      font: 100%/1.65 system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--ivory);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    html { scroll-behavior: smooth; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid #97703d; outline-offset: 4px; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { font-family: var(--serif); line-height: 1.15; }
+    h2 { font-size: clamp(2.4rem, 6vw, 4rem); }
+    h3 { font-size: 1.5rem; }
+    .wrap { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+    .brand { font: bold 1.25rem/1.2 Georgia, serif; text-decoration: none; }
+    .nav ul { list-style: none; display: flex; gap: clamp(.9rem, 4vw, 2.5rem); padding: 0; margin: 0; }
+    .nav li a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-size: .9rem; }
+    .nav li a:hover { text-decoration: underline; text-underline-offset: .3em; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      align-items: end;
+      min-height: clamp(26rem, 58vw, 37rem);
+      color: #fff9ee;
+      background: #30271d;
+      overflow: hidden;
+    }
+    .hero img, .hero::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+    .hero img { object-fit: cover; object-position: 43% center; }
+    .hero::after { content: ""; background: linear-gradient(0deg, #211a12f5, #211a1240 72%); }
+    .hero-copy { padding-block: clamp(2rem, 6vw, 4.5rem); }
+    .hero h1 { font-size: clamp(3.6rem, 10vw, 7.1rem); font-weight: 400; }
+    .hero p { margin-block: .65rem 1.3rem; font-size: clamp(1rem, 2vw, 1.2rem); }
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      min-height: 46px;
+      padding: .55rem 1.15rem;
+      border: 1px solid #fff9eea0;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: background .2s, color .2s;
+    }
+    .hero-link:hover { background: var(--paper); color: var(--ink); }
+    section { scroll-margin-top: 1.5rem; }
+    .menu-section { padding-block: clamp(3rem, 7vw, 6rem); }
+    .section-title { display: grid; gap: .5rem; margin-block-end: 1.6rem; }
+    .section-title p, .card-description { color: var(--muted); }
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+      gap: 1.25rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .dish {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--paper);
+      box-shadow: 0 8px 25px #3826170a;
+    }
+    .dish figure { margin: 0; overflow: hidden; background: #e1d1bb; }
+    .dish img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: transform .45s ease; }
+    @media (hover: hover) { .dish:hover img { transform: scale(1.035); } }
+    .dish-body { display: flex; flex: 1; flex-direction: column; gap: .65rem; padding: clamp(1rem, 2.5vw, 1.5rem); }
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      margin-block-start: auto;
+      min-height: 46px;
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      padding: .55rem .9rem;
+      background: var(--olive);
+      color: #fffaf1;
+      font: 600 .95rem/1.3 system-ui, sans-serif;
+      text-align: start;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    button:hover { background: var(--olive-dark); }
+    button:disabled { cursor: wait; }
+    button:disabled .button-icon {
+      width: .95rem;
+      height: .95rem;
+      border: 2px solid #fff8;
+      border-block-start-color: #fff;
+      border-radius: 50%;
+      font-size: 0;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .answer {
+      --status-bg: #eee7da;
+      --status-ink: #504335;
+      min-height: 2.65rem;
+      padding: .4rem .65rem;
+      border-inline-start: 3px solid transparent;
+      font-size: .9rem;
+      font-weight: 600;
+    }
+    .answer:not(:empty) { background: var(--status-bg); color: var(--status-ink); border-inline-start-color: currentColor; }
+    .answer[data-state="success"] { --status-bg: #e7eedc; --status-ink: #304926; }
+    .answer[data-state="warning"] { --status-bg: #f8e8cb; --status-ink: #734511; }
+    .answer[data-state="error"] { --status-bg: #f6e3df; --status-ink: #842f25; }
+
+    .profile { padding-block: clamp(2.5rem, 7vw, 5.5rem); color: #fff9ee; background: var(--olive-dark); }
+    .profile-layout { display: grid; gap: 2.2rem; }
+    .signature { display: block; margin-block-end: 1rem; font: italic 2rem/1 Georgia, serif; color: #e4c9a6; }
+    .discipline { margin-block: .6rem 1rem; color: #ebd9bf; }
+    .bio { max-width: 46ch; }
+    .tools { margin: .65rem 0 0; padding: 0; list-style: none; }
+    .tools li { padding-block: .85rem; border-block-end: 1px solid #f7f2e840; }
+    .tools h3 { font-family: inherit; font-size: 1rem; }
+    .tools p { margin-block-start: .25rem; color: #ece3d3; font-size: .93rem; }
+    footer { padding-block: 1rem; font-size: .85rem; color: var(--muted); }
+
+    @media (min-width: 48rem) {
+      .wrap { width: min(100% - 4rem, 72rem); }
+      .hero { align-items: center; }
+      .hero::after { background: linear-gradient(270deg, #211a12ee, #211a1266 55%, #211a1210); }
+      .profile-layout { grid-template-columns: 1fr 1fr; gap: clamp(2rem, 8vw, 7rem); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="wrap">
+    <nav class="nav" aria-label="ניווט ראשי">
+      <a class="brand" href="#top" lang="en" dir="ltr">Esther</a>
+      <ul>
+        <li><a href="#menu">התפריט</a></li>
+        <li><a href="#profile">על הסוכן</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <img src="images/table.jpg" alt="" fetchpriority="high">
+      <div class="wrap hero-copy">
+        <h1 id="page-title">הסוכן שלי</h1>
+        <p>תפריט בוטיק עם בדיקת מרכיבים בכל מנה.</p>
+        <a href="#menu" class="hero-link">לתפריט <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="wrap menu-section" id="menu" aria-labelledby="menu-title">
+      <div class="section-title">
+        <h2 id="menu-title">התפריט</h2>
+        <p>לחצו ליד כל מנה כדי לבדוק אם היא מכילה אגוזים.</p>
+      </div>
+      <ul class="menu">
+        <li class="dish">
+          <figure><img src="images/lentil-patties.jpg" alt="קציצות זהובות על צלחת קרמיקה" loading="lazy"></figure>
+          <div class="dish-body">
+            <h3>קציצות עדשים ופקאן</h3>
+            <p class="card-description">קציצות זהובות עם מעטפת פריכה.</p>
+            <button type="button" data-dish="1" aria-describedby="answer-1">יש בזה אגוזים? <span class="button-icon" aria-hidden="true">←</span></button>
+            <p class="answer" id="answer-1" role="status"></p>
+          </div>
+        </li>
+        <li class="dish">
+          <figure><img src="images/lemon-rice.jpg" alt="קערת אורז עם לימון ועשבי תיבול" loading="lazy"></figure>
+          <div class="dish-body">
+            <h3>אורז לימוני עם עשבי תיבול</h3>
+            <p class="card-description">אורז רך בניחוח לימון ועשבים טריים.</p>
+            <button type="button" data-dish="2" aria-describedby="answer-2">יש בזה אגוזים? <span class="button-icon" aria-hidden="true">←</span></button>
+            <p class="answer" id="answer-2" role="status"></p>
+          </div>
+        </li>
+        <li class="dish">
+          <figure><img src="images/apple-dessert.jpg" alt="תפוחים אפויים עם אגוזי מלך" loading="lazy"></figure>
+          <div class="dish-body">
+            <h3>קינוח תפוחים ואגוזי מלך</h3>
+            <p class="card-description">תפוחים אפויים לקינוח עם אגוזים קלויים.</p>
+            <button type="button" data-dish="3" aria-describedby="answer-3">יש בזה אגוזים? <span class="button-icon" aria-hidden="true">←</span></button>
+            <p class="answer" id="answer-3" role="status"></p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="profile" id="profile" aria-labelledby="profile-title">
+      <div class="wrap profile-layout">
+        <div>
+          <bdi class="signature" lang="en">Esther</bdi>
+          <h2 id="profile-title">חזון הסוכן שלי</h2>
+          <p class="discipline">ניהול טכנולוגיה · <bdi lang="en">Technology Management</bdi></p>
+          <p class="bio">אני רוצה לבנות סוכן בינה מלאכותית שיעזור לי להפוך נתונים מפוזרים להחלטות ברורות. הוא יסייע לצוותי טכנולוגיה לתעדף יוזמות, לזהות סיכונים מוקדם ולהגיע מוכנים להחלטות השקעה.</p>
+        </div>
+        <div>
+          <h3>שלושה כלים לסוכן</h3>
+          <ul class="tools">
+            <li><h3>מערכת ניהול פרויקטים</h3><p>למעקב אחר משימות, אבני דרך ותלויות בין צוותים.</p></li>
+            <li><h3>חיפוש במאגר הידע הארגוני</h3><p>לאיתור החלטות קודמות, נהלים ומסמכי תכנון.</p></li>
+            <li><h3>כלי לניתוח נתונים</h3><p>להשוואת עלויות, מדדי ביצוע וסיכונים בין יוזמות.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">תרגיל <bdi>L09</bdi> · המנות להדגמה</footer>
+
+  <script>
+    const endpoint = document.querySelector('meta[name="worker-endpoint"]').content.trim();
+
+    for (const button of document.querySelectorAll("button[data-dish]")) {
+      const answer = document.getElementById(button.getAttribute("aria-describedby"));
+
+      function showAnswer(state, message) {
+        answer.dataset.state = state;
+        answer.textContent = message;
+      }
+
+      button.addEventListener("click", async () => {
+        if (!endpoint) {
+          showAnswer("error", "כתובת השירות טרם הוגדרה.");
+          return;
+        }
+
+        button.disabled = true;
+        showAnswer("loading", "בודקת מרכיבים…");
+
+        try {
+          const url = new URL(endpoint);
+          url.searchParams.set("dish", button.dataset.dish);
+          const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
+          const data = await response.json();
+
+          if (!response.ok) {
+            showAnswer("error", typeof data.error === "string" ? data.error : "השירות החזיר שגיאה.");
+          } else if (data.dish === Number(button.dataset.dish) && typeof data.nuts === "boolean" &&
+                     typeof data.answer === "string" && data.answer.trim()) {
+            showAnswer(data.nuts ? "warning" : "success", data.answer);
+          } else {
+            showAnswer("error", "השירות החזיר תשובה לא צפויה.");
+          }
+        } catch {
+          showAnswer("error", "לא ניתן לקבל תשובה כרגע. אפשר לנסות שוב.");
+        } finally {
+          button.disabled = false;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
