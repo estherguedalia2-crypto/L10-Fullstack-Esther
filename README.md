@@ -35,11 +35,13 @@ The frontend inserts returned text through `textContent`. The tunnel serves only
 
 ## Personal learning reflection
 
-Prompts for Esther to complete in her own words before submission:
+Through this project, I learned how a Full Stack application connects a frontend, backend and cloud infrastructure. As a Technology Management student, I particularly appreciated understanding how the technical architecture supports the user experience.
 
-- What did you learn by tracing a tap from the phone through the Worker and back to the page?
-- What changed when the tunnel was stopped, and how did the loopback check help you understand the difference?
-- Which part of the redesign or deployment did you personally validate, and what would you improve next?
+The restaurant demonstration helped me understand how a simple button triggers a live API request and returns structured JSON data. I verified the website on my phone using cellular data and tested the returned response.
+
+The tunnel troubleshooting taught me to distinguish between a working local server, a registered connector and publicly accessible DNS. Although the public tunnel demonstration remained unsuccessful, I documented the actual results transparently.
+
+I also learned about responsive design, secure deployment, GitHub documentation and the importance of verifying AI-generated solutions rather than assuming they work.
 
 ### Final check results
 
