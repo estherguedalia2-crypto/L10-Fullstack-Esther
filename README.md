@@ -57,15 +57,17 @@ For another capture attempt, first verify the public page from a phone. If the c
 
 ## Required screenshot evidence
 
-All five screenshots are missing from this revision. The `screens/` directory contains only a placeholder. The tunnel URL never resolved publicly, so this revision contains no successful tunnel demonstration. Save future original captures using the filenames below.
+One of the five required screenshots is included. The tunnel URL never resolved publicly, so the open and closed tunnel captures remain missing.
 
-| File | Capture |
+| Required evidence | Status |
 | --- | --- |
-| `01-frontend-phone.png` | Open the production Pages site on your phone using cellular data. Show the page and the public address. |
-| `02-worker-json.png` | Open the Worker example link above. Show `?dish=1` and the JSON response. |
-| `03-working-button.png` | On the Pages site, tap **יש בזה אגוזים?** and capture the returned Hebrew answer under the dish. Keep the public address visible. |
-| `04-tunnel-open.png` | With the tunnel running, open its HTTPS `/hello.html` on the phone. Capture the hostname and the page with the clock. |
-| `05-tunnel-closed.png` | Stop cloudflared, keep the origin running, and reopen the same address in a fresh private tab. Capture the actual failure and the matching hostname. |
+| Phone view | Missing. Open the production Pages site on a phone using cellular data and capture the page and its public address. |
+| Worker JSON | [Included](screens/02-worker-json.png). The production Worker shows `?dish=1` and its Hebrew JSON response. |
+| Working button | Missing. Tap **יש בזה אגוזים?** and capture the returned Hebrew answer beneath the dish. |
+| Tunnel open | Missing. Capture the public HTTPS `/hello.html` address and its running clock. |
+| Tunnel closed | Missing. Stop cloudflared and capture the failure at the same public address. |
+
+[Supplementary desktop view](screens/supplementary-desktop-view.png) shows the redesigned homepage in a desktop browser. It does not show the phone view or a returned button answer.
 
 To capture the two tunnel screenshots in one session, run these in separate terminals from this folder:
 
