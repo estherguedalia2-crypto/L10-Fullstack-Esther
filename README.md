@@ -57,13 +57,13 @@ For another capture attempt, first verify the public page from a phone. If the c
 
 ## Required screenshot evidence
 
-One of the five required screenshots is included. The tunnel URL never resolved publicly, so the open and closed tunnel captures remain missing.
+Three of the five required screenshots are included. The tunnel URL never resolved publicly, so the open and closed tunnel captures remain missing.
 
 | Required evidence | Status |
 | --- | --- |
-| Phone view | Missing. Open the production Pages site on a phone using cellular data and capture the page and its public address. |
+| Phone view | [Included](screens/01-frontend-phone.png). The redesigned production site is visible in Safari on an iPhone, with the Pages address and 4G indicator. |
 | Worker JSON | [Included](screens/02-worker-json.png). The production Worker shows `?dish=1` and its Hebrew JSON response. |
-| Working button | Missing. Tap **יש בזה אגוזים?** and capture the returned Hebrew answer beneath the dish. |
+| Working button | [Included](screens/03-working-button.png). The production page shows **יש בזה אגוזים?** and the returned Hebrew answer beneath the lentil and pecan patties. |
 | Tunnel open | Missing. Capture the public HTTPS `/hello.html` address and its running clock. |
 | Tunnel closed | Missing. Stop cloudflared and capture the failure at the same public address. |
 
